@@ -43,11 +43,7 @@ export function heightFog(scene) {
   #endif`;
   c.fog_vertex = `#ifdef USE_FOG
     vFogDepth = -mvPosition.z;
-    vec4 fw = vec4(transformed, 1.);
-    #ifdef USE_INSTANCING
-      fw = instanceMatrix * fw;
-    #endif
-    vFogY = (modelMatrix * fw).y;
+    vFogY = dot(viewMatrix[1].xyz, mvPosition.xyz) + cameraPosition.y;
   #endif`;
   c.fog_pars_fragment = `#ifdef USE_FOG
     uniform vec3 fogColor; uniform float fogDensity; varying float vFogDepth; varying float vFogY;
@@ -56,5 +52,5 @@ export function heightFog(scene) {
     float fogF = 1. - exp(-fogDensity * vFogDepth * (1. + 1.8 * exp(-max(vFogY, 0.) * .2)));
     gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, clamp(fogF, 0., 1.));
   #endif`;
-  scene.fog = new THREE.FogExp2(new THREE.Color(0.42, 0.55, 0.72), 0.0055);
+  scene.fog = new THREE.FogExp2(new THREE.Color(0.42, 0.55, 0.72), 0.0036);
 }

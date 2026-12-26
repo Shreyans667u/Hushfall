@@ -31,12 +31,14 @@ export function createIra(scene) {
     add(arm, new THREE.CapsuleGeometry(.055, .24, 6, 12), skin, 0, -.45, 0);
     for (let i = 0; i < 5; i++) add(arm, new THREE.SphereGeometry(.014, 8, 6), mark, side * .056, -.34 - i * .05, 0);
   }
+  const eyes = [-1, 1].map(s => add(root, new THREE.SphereGeometry(.027, 8, 6), hair, s * .07, 1.64, -.19));
   scene.add(root);
   let phase = 0;
   return {
     root,
     animate(dt, time, speed) {
       phase += dt * speed * 2.1;
+      eyes.forEach(e => e.scale.y = time % 4 < .12 ? .15 : 1);
       const swing = Math.sin(phase) * Math.min(speed / 6, .9);
       legs[0].rotation.x = swing; legs[1].rotation.x = -swing;
       arms[0].rotation.x = -swing * .8; arms[1].rotation.x = swing * .8;

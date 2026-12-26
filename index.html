@@ -11,6 +11,6 @@ select,#jump{font:inherit;color:#fff;background:#243049cc;border:1px solid #fff8
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head><body>
 <div id="hud"><span id="fps"></span><label>Quality <select id="q"><option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label></div>
-<div id="stick"></div><button id="jump">Jump</button><div id="err" role="alert"></div>
+<pre id="dbg" hidden style="position:fixed;left:12px;top:40px;background:#0008;padding:6px"></pre><div id="stick"></div><button id="jump">Jump</button><div id="err" role="alert"></div>
 <script>addEventListener('error',e=>document.getElementById('err').textContent=e.message||'A file did not load. Check the upload and your connection.',true)</script>
 <script type="module" src="./main.js"></script></body></html>
