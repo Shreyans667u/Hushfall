@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Hushfall</title><style>
+body{margin:0;overflow:hidden;background:#9db8d6;font:14px Georgia,serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+#hud{position:fixed;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;text-shadow:0 1px 3px #000}
+select,#jump{font:inherit;color:#fff;background:#243049cc;border:1px solid #fff8;border-radius:10px;padding:8px}
+#jump{position:fixed;right:20px;bottom:calc(28px + env(safe-area-inset-bottom));width:72px;height:72px;border-radius:50%}
+#stick{position:fixed;width:100px;height:100px;margin:-50px;border:2px solid #fff9;border-radius:50%;display:none;pointer-events:none}
+#err{position:fixed;left:12px;right:12px;top:60px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<div id="hud"><span id="fps"></span><label>Quality <select id="q"><option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label></div>
+<div id="stick"></div><button id="jump">Jump</button><div id="err" role="alert"></div>
+<script>addEventListener('error',e=>document.getElementById('err').textContent=e.message||'A file did not load. Check the upload and your connection.',true)</script>
+<script type="module" src="./main.js"></script></body></html>
